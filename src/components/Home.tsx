@@ -13,17 +13,29 @@ export default function Home() {
     <>
     <NavLink to={'About'}>About</NavLink>
     <button onClick={()=> setOpen(true)}>Add User</button>
-    <div>
-      {data?.data?.map((user:any) => {
-        return <div key={user.id}>
-          <h2>{user.name}</h2>
-          <h3>{user.age}</h3>
-          <p>{user.status ? 'Active' : 'Inactive'}</p>
-          <button onClick={async ()=> {await deleteUser(user.id), refetch()}}>Delete</button>
-          <button onClick={() => setEditOpen(user)}>Edit</button>
-        </div>
-      })}
+<div className="box-list">
+  {data?.data?.map((user: any) => (
+    <div className="box" key={user.id}>
+      <h2>{user.name}</h2>
+      <h3>Age: {user.age}</h3>
+      <p>{user.status ? 'Active' : 'Inactive'}</p>
+      <div className="box-actions">
+        <button
+          className="btn-delete"
+          onClick={async () => {
+            await deleteUser(user.id)
+            refetch()
+          }}
+        >
+          Delete
+        </button>
+        <button className="btn-edit" onClick={() => setEditOpen(user)}>
+          Edit
+        </button>
+      </div>
     </div>
+  ))}
+</div>
     <AddDialog open={open} setOpen={setOpen} refetch={refetch}/>
     <EditDialog open={editOpen} setOpen={setEditOpen} user={editOpen} refetch={refetch} />
       </>
